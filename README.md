@@ -7,6 +7,7 @@ This is the Android WebView wrapper for the live ZENZORA partner site. It does n
 - Enables JavaScript and browser storage required by the dashboard.
 - Requests location only for the trusted ZENZORA partner website.
 - Shows an in-app explanation before Android displays the location permission prompt.
+- Supports Android's system file picker for rider identity and vehicle-document uploads; it does not request broad storage permissions.
 - Uses foreground/while-in-use location only. This wrapper does NOT guarantee background GPS tracking after Android suspends the app.
 
 ## Android build
