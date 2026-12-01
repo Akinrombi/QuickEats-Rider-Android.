@@ -28,7 +28,7 @@ After the secrets are configured, run the Build ZENZORA Rider Android workflow. 
 
 ## Still required before Play submission
 - Implement and test a native foreground location service if continuous rider GPS while the app is backgrounded is required. The current wrapper deliberately does not request background location.
-- Publish a verified privacy policy and external account-deletion request URL, and connect the in-app deletion request to the same process.
+- Public ZENZORA Privacy Policy and external account-deletion request page are now deployed and linked from the Rider/Driver profile. The request form and admin review process still need an end-to-end test; requests are reviewed manually and do not instantly delete accounts.
 - Complete Google Play Data safety, location declarations, store listing, content rating and reviewer access.
 - Test Google sign-in, OTP flows, location denial, app lifecycle, active delivery, active passenger trip and account deletion on physical Android devices.
 - Review the final package name and signing key against the actual Play Console listing before first upload.
