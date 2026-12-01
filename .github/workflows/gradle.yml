@@ -1,6 +1,7 @@
 name: Build ZENZORA Rider Android
 
 on:
+  pull_request:
   workflow_dispatch:
   push:
     branches: [main]
