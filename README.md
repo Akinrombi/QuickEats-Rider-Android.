@@ -1,20 +1,34 @@
-# QuickEats Rider Android wrapper
+# ZENZORA Rider & Driver Android wrapper
 
-This is a small Android WebView wrapper for the existing live rider site. It does not edit or replace the Render website or the original partner repository.
+This is the Android WebView wrapper for the live ZENZORA partner site. It does not replace the partner website or its backend.
 
-## What it does
-- Opens `https://partner-app-5l9f.onrender.com` in an Android app named QuickEats Rider.
-- Enables JavaScript and browser storage needed by the existing dashboard.
-- Requests Android location permission when the website requests GPS.
+## Current behavior
+- Opens the ZENZORA Rider & Driver partner site over HTTPS.
+- Enables JavaScript and browser storage required by the dashboard.
+- Requests location only for the trusted ZENZORA partner website.
+- Shows an in-app explanation before Android displays the location permission prompt.
+- Uses foreground/while-in-use location only. This wrapper does NOT guarantee background GPS tracking after Android suspends the app.
 
-## Build an APK using GitHub Actions
-1. Upload these files into a **new GitHub repository** (keep the existing partner website repository unchanged).
-2. Open that repository's **Actions** tab.
-3. Select **Build QuickEats Rider APK** and click **Run workflow** (or push to `main`).
-4. Open the completed workflow run and download the `QuickEats-Rider-APK` artifact.
-5. The artifact is a ZIP containing `app-debug.apk`. Extract it, then install the APK on your Android phone. You may need to allow installing apps from your browser/file manager.
+## Android build
+- Compile SDK: 36
+- Target SDK: 36
+- Minimum SDK: 23
+- Existing application ID ng.quickeats.rider is intentionally retained for update compatibility. Do not change it if a Play listing already exists under this ID.
 
-## Important limitations
-- This wrapper is an initial APK build, not a signed Play Store release.
-- It does not guarantee GPS tracking while the app is in the background or when Android suspends the app. Reliable background tracking requires a native foreground service and additional Android permission handling.
-- The first APK build must run on a machine with Android SDK/Gradle. This environment does not have Android SDK build tools installed, so it cannot directly compile the APK here.
+## Build artifacts
+GitHub Actions creates a debug APK preview when no upload key is configured. A debug APK is for testing only and must not be uploaded to Google Play.
+
+For a signed Play Store AAB, add these GitHub Actions repository secrets:
+- ANDROID_KEYSTORE_BASE64: base64-encoded upload keystore
+- ANDROID_KEYSTORE_PASSWORD
+- ANDROID_KEY_ALIAS
+- ANDROID_KEY_PASSWORD
+
+After the secrets are configured, run the Build ZENZORA Rider Android workflow. It produces a signed release AAB and APK.
+
+## Still required before Play submission
+- Implement and test a native foreground location service if continuous rider GPS while the app is backgrounded is required. The current wrapper deliberately does not request background location.
+- Publish a verified privacy policy and external account-deletion request URL, and connect the in-app deletion request to the same process.
+- Complete Google Play Data safety, location declarations, store listing, content rating and reviewer access.
+- Test Google sign-in, OTP flows, location denial, app lifecycle, active delivery, active passenger trip and account deletion on physical Android devices.
+- Review the final package name and signing key against the actual Play Console listing before first upload.
